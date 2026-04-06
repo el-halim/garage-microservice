@@ -1,0 +1,26 @@
+CREATE TABLE garage (
+  id UUID PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  address VARCHAR(255) NOT NULL,
+  telephone VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  city VARCHAR(255) NOT NULL,
+  country VARCHAR(255) NOT NULL,
+  horaires_ouverture JSONB NOT NULL
+);
+CREATE TABLE vehicle (
+  id UUID PRIMARY KEY,
+  garage_id UUID NOT NULL REFERENCES garage(id) ON DELETE CASCADE,
+  brand VARCHAR(255) NOT NULL,
+  model VARCHAR(255) NOT NULL,
+  year INT NOT NULL,
+  type_carburant VARCHAR(255) NOT NULL
+);
+CREATE TABLE accessory (
+  id UUID PRIMARY KEY,
+  vehicle_id UUID NOT NULL REFERENCES vehicle(id) ON DELETE CASCADE,
+  name VARCHAR(255) NOT NULL,
+  description TEXT NOT NULL,
+  price NUMERIC(12,2) NOT NULL,
+  type VARCHAR(255) NOT NULL
+);
